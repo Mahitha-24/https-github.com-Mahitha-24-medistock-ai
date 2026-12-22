@@ -19,8 +19,8 @@ def get_client() -> MongoClient:
     if _client is None:
         _client = MongoClient(
             Config.MONGO_URI,
-            serverSelectionTimeoutMS=3000,
-            connectTimeoutMS=3000,
+            serverSelectionTimeoutMS=5000,
+            connectTimeoutMS=5000,
         )
     return _client
 
