@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MediStock AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+              <circle cx="19" cy="5" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>MediStock <span class="brand-ai">AI</span></span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+
+        <button class="nav-item active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="medicines">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="M8.5 8.5l7 7"/>
+          </svg>
+          <span>Medicines</span>
+        </button>
+
+        <button class="nav-item" data-view="suppliers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Suppliers</span>
+        </button>
+
+        <button class="nav-item" data-view="transactions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span>Stock Ledger</span>
+        </button>
+
+        <span class="nav-section-label">Intelligence</span>
+
+        <button class="nav-item" data-view="alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span>Alerts &amp; AI Insights</span>
+          <span class="nav-badge hidden" id="alertsNavBadge">0</span>
+        </button>
+
+        <span class="nav-section-label">Account</span>
+
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Profile &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">MS</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Loading...</strong>
+            <span id="sidebarPharmacy">MediStock Workspace</span>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time pharmacy stock health &amp; analytics</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="quickTxBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span class="btn-text">Stock In/Out</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="quickAddMedBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span class="btn-text">Add Medicine</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container">
+        <!-- ==================== OVERVIEW VIEW ==================== -->
+        <section id="view-overview" class="dashboard-view">
+          <div id="emptySampleBanner" class="sample-banner hidden">
+            <div>
+              <h3>Welcome to MediStock AI! Your inventory is empty.</h3>
+              <p>Add your first medicine manually, or load 3 sample suppliers, 10 medicines, and 10 transactions in one click.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="loadSampleBtn">Load Sample Data</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Total Medicines (SKUs)</div>
+                <div class="kpi-value tabular" id="kpiTotalSkus">0</div>
+                <div class="kpi-meta" id="kpiTotalUnits">0 total units in stock</div>
+              </div>
+              <div class="kpi-icon teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="M8.5 8.5l7 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Inventory Value</div>
+                <div class="kpi-value tabular" id="kpiTotalValue">&#8377;0</div>
+                <div class="kpi-meta" id="kpiSuppliers">0 active suppliers</div>
+              </div>
+              <div class="kpi-icon blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Low / Out of Stock</div>
+                <div class="kpi-value tabular" id="kpiLowStock">0</div>
+                <div class="kpi-meta" id="kpiOutStock">0 out of stock</div>
+              </div>
+              <div class="kpi-icon amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Expiring / Expired</div>
+                <div class="kpi-value tabular" id="kpiExpiring">0</div>
+                <div class="kpi-meta" id="kpiRiskValue">&#8377;0 value at risk</div>
+              </div>
+              <div class="kpi-icon red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">7-Day Stock Flow</h2>
+                  <p class="card-subtitle">Units restocked vs dispensed</p>
+                </div>
+                <div class="bar-legend">
+                  <span><i class="legend-dot" style="background:#0d9488;"></i> Stock In</span>
+                  <span><i class="legend-dot" style="background:#0284c7;"></i> Stock Out</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="stockFlowChart" class="chart-box"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Value by Category</h2>
+                  <p class="card-subtitle">Inventory distribution across categories</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="categoryDonutChart" class="chart-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-bottom">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Smart Reorder Insights</h2>
+                  <p class="card-subtitle">Priority replenishment recommendations</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="alerts">View All</button>
+              </div>
+              <div class="card-body" id="overviewInsightsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Transactions</h2>
+                  <p class="card-subtitle">Latest stock movements</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="transactions">Full Ledger</button>
+              </div>
+              <div class="table-wrap" id="overviewRecentTx"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MEDICINES VIEW ==================== -->
+        <section id="view-medicines" class="dashboard-view hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Medicine Inventory</h2>
+                <p class="card-subtitle" id="medCountLabel">0 items listed</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+                <button class="btn btn-primary btn-sm" id="addMedBtn">+ Add Medicine</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="medSearchInput" class="form-control" placeholder="Search name, generic, batch, supplier..." />
+              </div>
+              <select id="medCategoryFilter" class="form-control" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="medStatusFilter" class="form-control" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="in_stock">In Stock</option>
+                <option value="low">Low / Out of Stock</option>
+                <option value="expiring">Expiring (&le;30d)</option>
+                <option value="expired">Expired</option>
+              </select>
+              <select id="medSortSelect" class="form-control" aria-label="Sort medicines">
+                <option value="name">Sort: Name (A-Z)</option>
+                <option value="expiry">Sort: Earliest Expiry</option>
+                <option value="quantity_asc">Sort: Lowest Stock</option>
+                <option value="quantity_desc">Sort: Highest Stock</option>
+                <option value="price_desc">Sort: Highest Price</option>
+              </select>
+            </div>
+
+            <div class="table-wrap" id="medicinesTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SUPPLIERS VIEW ==================== -->
+        <section id="view-suppliers" class="dashboard-view hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Suppliers &amp; Distributors</h2>
+                <p class="card-subtitle" id="supplierCountLabel">0 suppliers saved</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addSupplierBtn">+ Add Supplier</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="supplierSearchInput" class="form-control" placeholder="Search supplier, contact person, phone..." />
+              </div>
+            </div>
+
+            <div id="suppliersGridWrap"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TRANSACTIONS VIEW ==================== -->
+        <section id="view-transactions" class="dashboard-view hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Stock In / Out Ledger</h2>
+                <p class="card-subtitle" id="txCountLabel">0 movements recorded</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="newTxBtn">+ Record Transaction</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="txSearchInput" class="form-control" placeholder="Search medicine, batch, reason, reference..." />
+              </div>
+              <select id="txTypeFilter" class="form-control" aria-label="Filter transaction type">
+                <option value="all">All Types</option>
+                <option value="in">Stock In (Restock)</option>
+                <option value="out">Stock Out (Dispensed)</option>
+              </select>
+            </div>
+
+            <div class="table-wrap" id="transactionsTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ==================== ALERTS & AI INSIGHTS VIEW ==================== -->
+        <section id="view-alerts" class="dashboard-view hidden">
+          <div class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Smart AI Reorder Insights</h2>
+                <p class="card-subtitle">Estimated daily usage, days of coverage, and suggested replenishment quantities</p>
+              </div>
+              <span class="badge badge-info" id="insightsCountBadge">0 recommendations</span>
+            </div>
+            <div class="card-body" id="fullInsightsList"></div>
+          </div>
+
+          <div class="overview-bottom">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Low &amp; Out of Stock</h2>
+                <span class="badge badge-warning" id="lowAlertsBadge">0</span>
+              </div>
+              <div class="table-wrap" id="lowStockTableWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Expiry Watchlist (&le;30 Days &amp; Expired)</h2>
+                <span class="badge badge-danger" id="expiryAlertsBadge">0</span>
+              </div>
+              <div class="table-wrap" id="expiryTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SETTINGS / PROFILE VIEW ==================== -->
+        <section id="view-settings" class="dashboard-view hidden">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pharmacy Profile</h2>
+                  <p class="card-subtitle">Update your account details stored in MongoDB</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="profileForm" class="form-grid" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="profName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="profName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profRole">Role</label>
+                    <input type="text" id="profRole" class="form-control" placeholder="Lead Pharmacist" />
+                  </div>
+                  <div class="form-group span-2">
+                    <label class="form-label" for="profPharmacy">Pharmacy / Clinic Name <span class="req">*</span></label>
+                    <input type="text" id="profPharmacy" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profEmail">Email Address</label>
+                    <input type="email" id="profEmail" class="form-control" disabled />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profPhone">Phone Number</label>
+                    <input type="tel" id="profPhone" class="form-control" />
+                  </div>
+                  <div class="span-2" style="display:flex;justify-content:flex-end;margin-top:6px;">
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">System Diagnostics</h2>
+                <span class="badge badge-success" id="healthBadge">Checking...</span>
+              </div>
+              <div class="card-body">
+                <div class="info-list">
+                  <div class="info-row">
+                    <span>Backend API</span>
+                    <strong>Python Flask</strong>
+                  </div>
+                  <div class="info-row">
+                    <span>Database</span>
+                    <strong id="diagDbName">MongoDB</strong>
+                  </div>
+                  <div class="info-row">
+                    <span>Connection Status</span>
+                    <strong id="diagDbStatus">Checking...</strong>
+                  </div>
+                  <div class="info-row">
+                    <span>Authentication</span>
+                    <strong>JWT (HS256)</strong>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-block btn-sm" id="checkHealthBtn" style="margin-top:18px;">
+                  Refresh Connection Status
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MEDICINE MODAL ==================== -->
+  <div class="modal-overlay hidden" id="medicineModal" role="dialog" aria-modal="true" aria-labelledby="medModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="medModalTitle">Add Medicine</h3>
+        <button type="button" class="icon-btn" data-close-modal="medicineModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="medicineForm" novalidate>
+        <div class="modal-body">
+          <div id="medFormError" class="form-alert error hidden" style="margin-bottom:14px;"></div>
+          <input type="hidden" id="medId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="medName">Medicine Name <span class="req">*</span></label>
+              <input type="text" id="medName" class="form-control" placeholder="e.g., Amoxicillin 500mg" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medGeneric">Generic Name</label>
+              <input type="text" id="medGeneric" class="form-control" placeholder="e.g., Amoxicillin Trihydrate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medCategory">Category <span class="req">*</span></label>
+              <select id="medCategory" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medManufacturer">Manufacturer</label>
+              <input type="text" id="medManufacturer" class="form-control" placeholder="e.g., Cipla" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medBatch">Batch Number <span class="req">*</span></label>
+              <input type="text" id="medBatch" class="form-control" placeholder="e.g., AMX-2026A" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medExpiry">Expiry Date <span class="req">*</span></label>
+              <input type="date" id="medExpiry" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medQuantity">Quantity <span class="req">*</span></label>
+              <input type="number" id="medQuantity" class="form-control" min="0" step="1" value="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medUnit">Unit <span class="req">*</span></label>
+              <select id="medUnit" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medPrice">Unit Price (&#8377;) <span class="req">*</span></label>
+              <input type="number" id="medPrice" class="form-control" min="0" step="0.01" value="0.00" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medReorder">Reorder Threshold <span class="req">*</span></label>
+              <input type="number" id="medReorder" class="form-control" min="0" step="1" value="20" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medSupplier">Supplier</label>
+              <select id="medSupplier" class="form-control">
+                <option value="">— No Supplier —</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="medRack">Rack / Shelf Location</label>
+              <input type="text" id="medRack" class="form-control" placeholder="e.g., A1" />
+            </div>
+            <div class="form-group span-2">
+              <label class="form-label" for="medNotes">Notes</label>
+              <textarea id="medNotes" class="form-control" placeholder="Storage instructions, cold chain note, etc."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="medicineModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveMedBtn">Save Medicine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SUPPLIER MODAL ==================== -->
+  <div class="modal-overlay hidden" id="supplierModal" role="dialog" aria-modal="true" aria-labelledby="supModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="supModalTitle">Add Supplier</h3>
+        <button type="button" class="icon-btn" data-close-modal="supplierModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="supplierForm" novalidate>
+        <div class="modal-body">
+          <div id="supFormError" class="form-alert error hidden" style="margin-bottom:14px;"></div>
+          <input type="hidden" id="supId" />
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label class="form-label" for="supName">Supplier Name <span class="req">*</span></label>
+              <input type="text" id="supName" class="form-control" placeholder="e.g., Apex Pharma Distributors" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supContact">Contact Person</label>
+              <input type="text" id="supContact" class="form-control" placeholder="e.g., Rohan Sharma" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="supPhone" class="form-control" placeholder="+91-98201-44510" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supEmail">Email Address</label>
+              <input type="email" id="supEmail" class="form-control" placeholder="orders@supplier.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supLead">Lead Time (Days)</label>
+              <input type="number" id="supLead" class="form-control" min="0" max="180" value="3" />
+            </div>
+            <div class="form-group span-2">
+              <label class="form-label" for="supAddress">Address</label>
+              <input type="text" id="supAddress" class="form-control" placeholder="Warehouse or office address" />
+            </div>
+            <div class="form-group span-2">
+              <label class="form-label" for="supNotes">Notes</label>
+              <textarea id="supNotes" class="form-control" placeholder="Payment terms, specialty categories, etc."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="supplierModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveSupBtn">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TRANSACTION MODAL ==================== -->
+  <div class="modal-overlay hidden" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="txModalTitle">Record Stock Movement</h3>
+        <button type="button" class="icon-btn" data-close-modal="txModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="txForm" novalidate>
+        <div class="modal-body">
+          <div id="txFormError" class="form-alert error hidden" style="margin-bottom:14px;"></div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="txMedicine">Medicine <span class="req">*</span></label>
+              <select id="txMedicine" class="form-control" required></select>
+              <span class="form-hint" id="txStockHint">Select a medicine to view available stock.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="txType">Movement Type <span class="req">*</span></label>
+              <select id="txType" class="form-control" required>
+                <option value="in">Stock In (Restock / Purchase)</option>
+                <option value="out">Stock Out (Dispensed / Issued)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="txQuantity">Quantity <span class="req">*</span></label>
+              <input type="number" id="txQuantity" class="form-control" min="1" step="1" placeholder="Enter quantity" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="txReason">Reason</label>
+              <input type="text" id="txReason" class="form-control" placeholder="e.g., Supplier Restock or Patient Dispensed" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="txReference">Reference / Invoice No.</label>
+              <input type="text" id="txReference" class="form-control" placeholder="e.g., INV-2026-041" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="txModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTxBtn">Record Movement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM DELETE MODAL ==================== -->
+  <div class="modal-overlay hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button type="button" class="icon-btn" data-close-modal="confirmModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="color:var(--text-secondary);font-size:0.93rem;">Are you sure you want to delete this item?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmActionBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

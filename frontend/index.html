@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediStock AI — Smart Pharmacy &amp; Medical Inventory Management</title>
+  <meta name="description" content="Track medicine stock, expiry dates, suppliers, transactions, and smart reorder insights with MediStock AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body class="landing-body">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+              <circle cx="19" cy="5" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>MediStock <span class="brand-ai">AI</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#stack">Tech Stack</a>
+        </div>
+
+        <div class="nav-actions" id="navActions">
+          <a href="login.html" class="btn btn-ghost">Log In</a>
+          <a href="login.html?tab=register" class="btn btn-primary">Get Started Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+            Smart Pharmacy Inventory Platform
+          </span>
+          <h1 class="hero-title">
+            Stop Stockouts &amp; Expiry Waste with <span>MediStock AI</span>
+          </h1>
+          <p class="hero-subtitle">
+            Manage medicines, batch numbers, expiry dates, suppliers, and stock-in/out ledgers in one fast, responsive dashboard powered by Flask and MongoDB.
+          </p>
+          <div class="hero-cta">
+            <a href="login.html?tab=register" class="btn btn-primary btn-lg" id="heroPrimaryCta">
+              Launch Your Pharmacy
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Sign In to Dashboard</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong class="tabular">Real-Time</strong>
+              <span>Stock &amp; Expiry Alerts</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">Full CRUD</strong>
+              <span>Medicines &amp; Suppliers</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">100% Local</strong>
+              <span>Flask + MongoDB Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live UI Preview Card -->
+        <aside class="hero-preview" aria-label="Dashboard preview">
+          <div class="preview-topbar">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <span class="badge badge-success">Live MongoDB Sync</span>
+          </div>
+
+          <div class="preview-kpis">
+            <div class="preview-kpi">
+              <small>Active SKUs</small>
+              <strong class="tabular">142</strong>
+            </div>
+            <div class="preview-kpi">
+              <small>Low Stock</small>
+              <strong class="tabular" style="color: var(--warning);">6</strong>
+            </div>
+            <div class="preview-kpi">
+              <small>Expiring &lt;30d</small>
+              <strong class="tabular" style="color: var(--danger);">3</strong>
+            </div>
+          </div>
+
+          <div class="preview-list">
+            <div class="preview-row">
+              <div>
+                <strong>Amoxicillin 500mg</strong>
+                <small>Batch AMX-2026A &middot; 18 Strips left</small>
+              </div>
+              <span class="badge badge-warning">Low Stock</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Atorvastatin 20mg</strong>
+                <small>Batch ATV-7750 &middot; Expires in 21 days</small>
+              </div>
+              <span class="badge badge-orange">Expiring</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Paracetamol 650mg</strong>
+                <small>Batch PCM-4410 &middot; 160 Strips left</small>
+              </div>
+              <span class="badge badge-success">In Stock</span>
+            </div>
+          </div>
+
+          <div class="preview-insight">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <div>
+              <strong>Smart Reorder Suggestion:</strong> Order <strong>62 strips</strong> of Amoxicillin 500mg from Apex Pharma before stock runs out in ~9 days.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Core Capabilities</span>
+          <h2>Everything a modern pharmacy team needs</h2>
+          <p>Built from the ground up with clean REST APIs, real MongoDB persistence, and responsive interfaces that work smoothly on phones, tablets, and desktops.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="M8.5 8.5l7 7"/>
+              </svg>
+            </div>
+            <h3>Medicine Inventory CRUD</h3>
+            <p>Add, edit, search, filter, sort, and export medicine batches with rack locations, unit pricing, reorder thresholds, and supplier links.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3>Low-Stock &amp; Expiry Alerts</h3>
+            <p>Automatically flag out-of-stock, low-stock, expiring-within-30-days, and expired batches while calculating total inventory value at risk.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>
+              </svg>
+            </div>
+            <h3>Smart Reorder Insights</h3>
+            <p>Rule-based consumption analytics estimate days of stock remaining, rank urgency, and recommend exact reorder quantities per supplier.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Supplier Directory</h3>
+            <p>Maintain verified pharmaceutical distributors, contact persons, phone numbers, and delivery lead times linked directly to inventory items.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </div>
+            <h3>Stock In / Out Ledger</h3>
+            <p>Record restocks and patient dispenses with automatic balance updates, negative-stock protection, and full audit trail history.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Secure JWT Authentication</h3>
+            <p>Register and sign in with salted Werkzeug password hashing, signed JWT tokens, input validation, and isolated per-pharmacy data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">How It Works</span>
+          <h2>Up and running in three simple steps</h2>
+          <p>Start with an empty workspace or load realistic sample medicines in one click inside the dashboard.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Create Your Account</h3>
+            <p>Register with your name, pharmacy name, and email. Your workspace is protected with hashed passwords and JWT authentication.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Add Suppliers &amp; Medicines</h3>
+            <p>Enter your inventory batches with reorder levels and expiry dates—or click <strong>Load Sample Data</strong> to explore instantly.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Track Flow &amp; Reorder Smarter</h3>
+            <p>Record daily Stock In/Out transactions, monitor visual charts, export CSV reports, and act on AI-assisted reorder alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Architecture</span>
+          <h2>Clean, beginner-friendly full-stack foundation</h2>
+          <p>Designed to run cleanly on your local machine first—zero cloud lock-in, zero hidden credentials.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <strong>HTML5 &amp; CSS3</strong>
+            <span>Responsive Grid &amp; Flexbox UI</span>
+          </div>
+          <div class="stack-card">
+            <strong>Vanilla JavaScript</strong>
+            <span>Fetch API, Modals &amp; SVG Charts</span>
+          </div>
+          <div class="stack-card">
+            <strong>Python &amp; Flask</strong>
+            <span>Modular REST API Blueprints</span>
+          </div>
+          <div class="stack-card">
+            <strong>MongoDB</strong>
+            <span>Indexed NoSQL Document Storage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to manage your pharmacy inventory smarter?</h2>
+          <p>Create your local account and start tracking medicines, expiry dates, and supplier deliveries in under a minute.</p>
+          <a href="login.html?tab=register" class="btn btn-primary btn-lg">Create Free Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 MediStock AI. Built with HTML, CSS, JavaScript, Flask &amp; MongoDB.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="login.html">Log In</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
